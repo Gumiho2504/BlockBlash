@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Android.Gradle;
 using UnityEngine;
 
 
@@ -79,6 +80,7 @@ public class CustomGrid : MonoBehaviour
             {
                 GameEvent.SetShapeInactive();
             }
+            CheckIfAnyLinesCompleted();
         }
         else
         {
@@ -155,7 +157,74 @@ public class CustomGrid : MonoBehaviour
 
     }
 
-    
+    private void CheckIfAnyLinesCompleted()
+    {
+        List<int[]> lines = new List<int[]>();
+
+        // columns
+        foreach (var column in lineIndicator.columnIndexes)
+        {
+            lines.Add(lineIndicator.GetVerticalLine(column));
+        }
+
+        // rows
+        for (row = 0; row < 9; row++)
+        {
+            List<int> data = new List<int>(9);
+            for (column = 0; column < 9; column++)
+            {
+                data.Add(lineIndicator.lineData[row, column]);
+            }
+            lines.Add(data.ToArray());
+        }
+
+        var completedLine = CheckIfSquareAreCompleted(lines);
+
+    }
+
+    private int CheckIfSquareAreCompleted(List<int[]> data)
+    {
+        List<int[]> completedLines = new List<int[]>();
+        int lineCompleted = 0;
+        foreach (var line in data)
+        {
+            var isLineCompleted = true;
+            foreach (var squareIndex in line)
+            {
+                var comp = gridSquares[squareIndex].GetComponent<GridSquare>();
+                if (!comp.SquareOccupied)
+                {
+                    isLineCompleted = false;
+                    //break;
+                }
+
+            }
+            if (isLineCompleted)
+            {
+                completedLines.Add(line);
+            }
+        }
+        foreach (var line in completedLines)
+        {
+            var completed = false;
+            foreach (var squareIndex in line)
+            {
+                gridSquares[squareIndex].GetComponent<GridSquare>().Deactivate();
+                completed = true;
+            }
+            foreach (var squareIndex in line)
+            {
+                gridSquares[squareIndex].GetComponent<GridSquare>().ClearOccupied();
+            }
+            if (completed)
+            {
+                lineCompleted++;
+            }
+        }
+        return lineCompleted;
+    }
+
+
 
 }//end class
 

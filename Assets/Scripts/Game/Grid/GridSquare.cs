@@ -10,9 +10,9 @@ public class GridSquare : MonoBehaviour
 
     public List<Sprite> normalImageSprite = new List<Sprite>();
 
-    public bool Selected { get; set; }
+    public bool Selected;
     public int SquareIndex { get; set; }
-    public bool SquareOccupied { get; set; }
+    public bool SquareOccupied;
 
     private void Start()
     {

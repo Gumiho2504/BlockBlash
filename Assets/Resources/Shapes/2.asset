@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d99fadb1ef89444291cc0e56ac639fe, type: 3}
-  m_Name: shape3
+  m_Name: 2
   m_EditorClassIdentifier: 
-  column: 3
+  column: 2
   row: 2
   boards:
-  - columns: 000101
+  - columns: 0101
     size: 0
-  - columns: 010100
+  - columns: 0101
     size: 0

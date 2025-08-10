@@ -1077,11 +1077,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shapesData:
+  - {fileID: 11400000, guid: 3d54e1e4291bf4d6ca50eff252021657, type: 2}
+  - {fileID: 11400000, guid: dbddb211326c1471f91f313923f35c1a, type: 2}
+  - {fileID: 11400000, guid: 5cdf806c4be874ce99e7604b07bc1bda, type: 2}
   - {fileID: 11400000, guid: 7121245d61e62433b8b77cb50971661a, type: 2}
   - {fileID: 11400000, guid: f7f12e129d7674bcd909ac4e7ffefa86, type: 2}
   - {fileID: 11400000, guid: bb42986eb84ed47099ed31c46b87a974, type: 2}
-  - {fileID: 11400000, guid: 3d54e1e4291bf4d6ca50eff252021657, type: 2}
-  - {fileID: 11400000, guid: 5cdf806c4be874ce99e7604b07bc1bda, type: 2}
+  - {fileID: 11400000, guid: ed1c1f81e79024d8ca61fbd7563ea3f5, type: 2}
   shapesList:
   - {fileID: 49332930}
   - {fileID: 1618916178}
@@ -1097,6 +1099,7 @@ GameObject:
   - component: {fileID: 2141671070}
   - component: {fileID: 2141671071}
   - component: {fileID: 2141671072}
+  - component: {fileID: 2141671073}
   m_Layer: 5
   m_Name: grid
   m_TagString: Untagged
@@ -1168,6 +1171,19 @@ MonoBehaviour:
   m_Spacing: {x: 0, y: 0}
   m_Constraint: 1
   m_ConstraintCount: 9
+--- !u!114 &2141671073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2141671069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7905c2851433141a48a5291ca452aeb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  columnIndexes: 000000000100000002000000030000000400000005000000060000000700000008000000
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

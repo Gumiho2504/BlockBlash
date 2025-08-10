@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class LineIndicator : MonoBehaviour
@@ -33,8 +34,41 @@ public class LineIndicator : MonoBehaviour
     };
 
     [HideInInspector]
-    public int[] columnIndex = new int[9] { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
+    public int[] columnIndexes = new int[9] { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
+    private void Start()
+    {
+        foreach (var item in GetVerticalLine(0)) Debug.Log(item);
+    }
 
+    public int[] GetVerticalLine(int squareIndex)
+    {
+        int[] line = new int[9];
+        var squarePositionCol = GetSquarePosition(squareIndex).Item2;
+        for (int index = 0; index < 9; index++)
+        {
+            line[index] = lineData[index, squarePositionCol];
+        }
+        //foreach (var item in line) Debug.Log(item);
+        return line;
+    }
+
+    private (int, int) GetSquarePosition(int squareIndex)
+    {
+        int rowPos = -1;
+        int colPos = -1;
+        for (int row = 0; row < 9; row++)
+        {
+            for (int column = 0; column < 9; column++)
+            {
+                if (lineData[row, column] == squareIndex)
+                {
+                    rowPos = row;
+                    colPos = column;
+                }
+            }
+        }
+        return (rowPos, colPos);
+    }
 
     public int GetGridSquareIndex(int square)
     {
